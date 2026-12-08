@@ -72,4 +72,72 @@ export const projets: Projet[] = [
     tags: ["Outil interne", "Audit automatisé", "Maquette par IA"],
     year: "2026",
   },
+  {
+    slug: "konforma",
+    title: "Konforma",
+    client: "Outil en ligne · Krylos",
+    description:
+      "Un audit de conformité pour les sites des petites entreprises : à partir de la seule adresse du site, il repère en 2 minutes environ ce qui peut coûter une amende et donne le code pour le corriger.",
+    highlights: [
+      "Score sur 100 : cookies, RGPD, mentions légales et accessibilité",
+      "Chaque problème avec sa preuve (page, requête ou cookie) et le correctif prêt à copier",
+      "24 règles testées : l'IA reformule les explications, elle ne décide jamais d'un résultat",
+    ],
+    image: "/projects/konforma.webp",
+    displayUrl: "konforma.vercel.app",
+    url: "https://konforma.vercel.app",
+    tags: ["Application web", "RGPD et accessibilité", "Rapport PDF"],
+    year: "2026",
+  },
+  {
+    slug: "brigade-nocturne",
+    title: "Brigade Nocturne",
+    client: "Jeu d'enquête · Navigateur",
+    description:
+      "Un jeu d'enquêtes criminelles qui se joue dans le navigateur : une saison où chaque épisode est une affaire complète à résoudre, gratuitement et sans compte.",
+    highlights: [
+      "Lieux à fouiller, suspects à confronter, carnet et mur d'enquête",
+      "Décors animés et ambiance sonore : pluie, éclairs, réverbères",
+      "Se joue sur téléphone, tablette et ordinateur, et s'installe comme une application",
+    ],
+    image: "/projects/brigade-nocturne.webp",
+    displayUrl: "brigade-nocturne.vercel.app",
+    url: "https://brigade-nocturne.vercel.app",
+    tags: ["Jeu web", "JavaScript", "Installable"],
+    year: "2026",
+  },
+  {
+    slug: "amever",
+    title: "AMEver Mieux-être",
+    client: "Phytothérapeute · Saint-Rémy (71)",
+    description:
+      "Une phytothérapeute près de Chalon-sur-Saône qui avait besoin d'un site doux, à son image, pour présenter ses soins et recevoir des demandes de rendez-vous.",
+    highlights: [
+      "Univers d'herbier dessiné, aux couleurs de sa marque",
+      "Prestations, tarifs et questions fréquentes clairs, avec formulaire de contact",
+      "Référencement local soigné : contenu lisible par les moteurs et données structurées",
+    ],
+    image: "/projects/amever.webp",
+    displayUrl: "amever-mieux-etre.com",
+    url: "https://www.amever-mieux-etre.com",
+    tags: ["Site vitrine", "SEO local", "Animations"],
+    year: "2026",
+  },
+  {
+    slug: "anthofit",
+    title: "Anthofit Coaching",
+    client: "Coach sportif et nutrition",
+    description:
+      "Un coach sportif et nutritionnel qui voulait une vitrine haut de gamme pour présenter ses programmes et recevoir des demandes de coaching.",
+    highlights: [
+      "Site en quatre langues, chargées seulement quand on les choisit",
+      "Programmes, tarifs, ebooks et podcast réunis sur une seule page",
+      "Bilan initial et formulaire de contact qui arrivent directement chez le coach",
+    ],
+    image: "/projects/anthofit.webp",
+    displayUrl: "anthofitcoaching.eu",
+    url: "https://www.anthofitcoaching.eu",
+    tags: ["Site vitrine", "Multilingue", "Responsive"],
+    year: "2026",
+  },
 ];
