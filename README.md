@@ -94,6 +94,7 @@ résumé en 30 s » dans le mot d'accueil). Elle s'imprime proprement : « Enreg
 ```bash
 npm run dev        # http://localhost:3000
 npm run salon      # régénère les images du décor (après une retouche de decor*.tsx)
+npm run tele       # copies 960 px des captures pour l'écran de la télé (après l'ajout d'un projet)
 npm run lint
 npm run typecheck
 npm run build && npm run start

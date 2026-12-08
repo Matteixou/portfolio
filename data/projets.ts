@@ -1,6 +1,7 @@
 /* ───────────────────────────────────────────────────────────────────────
    Réalisations — elles passent à la télé du salon, une chaîne par projet.
-   Captures dans public/projects/ (1600 × ~765, WebP).
+   Captures dans public/projects/ (1600 × ~765, WebP), puis `npm run tele`
+   pour les copies de l'écran de la télé.
    ─────────────────────────────────────────────────────────────────────── */
 
 export interface Projet {
@@ -19,6 +20,9 @@ export interface Projet {
   /** À confirmer : les dépôts datent de 2026 (voir TASKS.md) */
   year: string;
 }
+
+/** Copie de la capture à la taille de l'écran de la télé (fabriquée par `npm run tele`) */
+export const captureTele = (p: Projet) => p.image.replace("/projects/", "/projects/tele/");
 
 export const projets: Projet[] = [
   {
@@ -92,7 +96,7 @@ export const projets: Projet[] = [
   {
     slug: "brigade-nocturne",
     title: "Brigade Nocturne",
-    client: "Jeu d'enquête · Navigateur",
+    client: "Projet perso · Jeu d'enquête",
     description:
       "Un jeu d'enquêtes criminelles qui se joue dans le navigateur : une saison où chaque épisode est une affaire complète à résoudre, gratuitement et sans compte.",
     highlights: [
@@ -138,6 +142,23 @@ export const projets: Projet[] = [
     displayUrl: "anthofitcoaching.eu",
     url: "https://www.anthofitcoaching.eu",
     tags: ["Site vitrine", "Multilingue", "Responsive"],
+    year: "2026",
+  },
+  {
+    slug: "claude-catalogue",
+    title: "Claude Catalogue",
+    client: "Projet perso · Tableau de bord",
+    description:
+      "Le tableau de bord des agents automatiques, skills et sites Claude que j'utilise au quotidien, pour Krylos comme pour mes études, tenu à jour chaque nuit par un agent.",
+    highlights: [
+      "Agents, skills et sites classés par rubrique, avec filtres",
+      "Graphiques : répartition, outils les plus utilisés, journée type des agents",
+      "Mis à jour automatiquement chaque nuit, sans intervention",
+    ],
+    image: "/projects/claude-catalogue.webp",
+    displayUrl: "claude-catalogue.vercel.app",
+    url: "https://claude-catalogue.vercel.app",
+    tags: ["Tableau de bord", "Agents IA", "Automatisation"],
     year: "2026",
   },
 ];

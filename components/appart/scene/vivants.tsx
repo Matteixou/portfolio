@@ -1,5 +1,5 @@
-import { memo } from "react";
-import { projets } from "@/data/projets";
+import { memo, useState } from "react";
+import { captureTele, projets } from "@/data/projets";
 import { Calque, Halo, ImageSalon, Vue, placer, type Boite } from "./Calque";
 import { alea } from "./Defs";
 import { FENETRES_VILLE, TOUR_EIFFEL, VITRE } from "./decor";
@@ -251,6 +251,13 @@ export const Lumieres = memo(function Lumieres({ ciel, balcon }: { ciel: DecorSa
 const ECRAN: Boite = { x: 1256, y: 404, w: 272, h: 138 };
 
 export const Ecran = memo(function Ecran({ chaine, zap }: { chaine: number; zap: number }) {
+  /* Une capture n'est chargée qu'une fois sa chaîne affichée, plus la
+     suivante pour que le zapping soit instantané : à l'arrivée, 2 images
+     au lieu de toutes. Les chaînes déjà vues restent (fondu, cache). */
+  const suivante = (chaine + 1) % projets.length;
+  const [chargees, setChargees] = useState<ReadonlySet<number>>(() => new Set([chaine, suivante]));
+  if (!chargees.has(chaine) || !chargees.has(suivante)) setChargees(new Set(chargees).add(chaine).add(suivante));
+
   return (
     <>
       <Calque boite={ECRAN} className="anim-ecran">
@@ -259,19 +266,21 @@ export const Ecran = memo(function Ecran({ chaine, zap }: { chaine: number; zap:
         </clipPath>
         <g clipPath="url(#c-ecran-vue)">
           <rect x="1256" y="404" width="272" height="138" fill="#101317" />
-          {projets.map((p, i) => (
-            <image
-              key={p.slug}
-              href={p.image}
-              x="1256"
-              y="404"
-              width="272"
-              height="138"
-              preserveAspectRatio="xMidYMin slice"
-              opacity={i === chaine ? 1 : 0}
-              className="fondu-vite"
-            />
-          ))}
+          {projets.map((p, i) =>
+            chargees.has(i) ? (
+              <image
+                key={p.slug}
+                href={captureTele(p)}
+                x="1256"
+                y="404"
+                width="272"
+                height="138"
+                preserveAspectRatio="xMidYMin slice"
+                opacity={i === chaine ? 1 : 0}
+                className="fondu-vite"
+              />
+            ) : null,
+          )}
           <rect x="1256" y="404" width="272" height="138" fill="url(#p-lignes-tv)" opacity="0.35" />
           <rect x="1256" y="404" width="272" height="138" fill="url(#g-ecran-vignette)" />
           <path d="M1256 404 H1340 L1300 542 H1256 Z" fill="#fff" opacity="0.05" />

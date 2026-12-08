@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "salon": "node scripts/generer-salon.mjs",
+    "tele": "node scripts/generer-tele.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
