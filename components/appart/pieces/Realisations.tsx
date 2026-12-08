@@ -10,7 +10,7 @@ import { projets } from "@/data/projets";
 function Realisations({ chaine, zapper }: { chaine: number; zapper: (sens: 1 | -1) => void }) {
   return (
     <div>
-      <p className="text-moka">Ce qui passe à la télé ce soir : des sites livrés, en ligne, utilisés par de vrais clients.</p>
+      <p className="text-moka">Ce qui passe à la télé ce soir : des sites en ligne, utilisés par de vrais clients, et l&apos;outil de prospection de l&apos;agence.</p>
 
       {/* télécommande */}
       <div className="mt-5 flex items-center gap-2 rounded-[20px] bg-espresso p-2 text-creme shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]">

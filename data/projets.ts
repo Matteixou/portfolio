@@ -55,4 +55,21 @@ export const projets: Projet[] = [
     tags: ["Site vitrine", "Identité de marque", "Responsive"],
     year: "2025",
   },
+  {
+    slug: "krylos-lens",
+    title: "Krylos Lens",
+    client: "Outil interne · Krylos",
+    description:
+      "L'outil de prospection de l'agence : à partir du lien Google Maps d'un commerce, il prépare en moins d'une minute l'audit de son site, une maquette de refonte et le mail pour le contacter.",
+    highlights: [
+      "Score sur 100 (vitesse, référencement, RGPD, mobile) et les 3 priorités en langage simple",
+      "Maquette de refonte aux couleurs du commerce, sur ordinateur et mobile",
+      "Mail prêt à copier qui cite 2 vrais problèmes du site",
+    ],
+    image: "/projects/krylos-lens.webp",
+    displayUrl: "krylos-lens.vercel.app",
+    url: "https://krylos-lens.vercel.app",
+    tags: ["Outil interne", "Audit automatisé", "Maquette par IA"],
+    year: "2026",
+  },
 ];
